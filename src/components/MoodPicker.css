@@ -1,0 +1,137 @@
+.mood-section {
+  padding: 100px 24px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.mood-hero {
+  text-align: center;
+  margin-bottom: 56px;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.mood-hero-tag {
+  display: inline-block;
+  background: var(--gold-glow);
+  border: 1px solid var(--border-gold);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 40px;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.mood-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  letter-spacing: -2px;
+}
+
+.mood-hero-title em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.mood-hero-sub {
+  color: var(--text-secondary);
+  font-size: 17px;
+  max-width: 460px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.mood-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.mood-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0% 0%, var(--mood-color), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.mood-card:hover {
+  border-color: var(--mood-color);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px var(--mood-color);
+}
+
+.mood-card:hover::before {
+  opacity: 0.08;
+}
+
+.mood-card--active {
+  border-color: var(--mood-color) !important;
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px var(--mood-color), 0 0 30px color-mix(in srgb, var(--mood-color) 20%, transparent);
+}
+
+.mood-card--active::before {
+  opacity: 0.12;
+}
+
+.mood-emoji {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 4px;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+}
+
+.mood-label {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+}
+
+.mood-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: block;
+  line-height: 1.4;
+}
+
+.mood-arrow {
+  display: block;
+  color: var(--mood-color);
+  font-size: 18px;
+  margin-top: 12px;
+  transition: transform 0.2s;
+}
+
+.mood-card:hover .mood-arrow,
+.mood-card--active .mood-arrow {
+  transform: translateX(4px);
+}
